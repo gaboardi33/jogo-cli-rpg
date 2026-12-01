@@ -221,3 +221,20 @@ for (int i = 1; i < argc; i++)
     }
 }
 ```
+
+---
+
+## 🏆 Milestone — Fase 2 (Week 2) Concluída!
+
+Conceitos dominados na prática dentro do `jogo-cli`:
+- [x] **Arrays e memória contígua:** índices a partir do `0`, arrays paralelos (`monstros_nome`, `monster_hp`, `dano_monstro_max`, `monstro_drop_pocao`) e cuidado contra acesso fora dos limites.
+- [x] **Strings em C:** arrays de `char` terminados em `'\0'`, diferença de `fgets` vs `scanf("%s")`, `sizeof(hero_name)` e remoção de `'\n'` com `strcspn`.
+- [x] **Manipulação de caracteres e strings:** `<string.h>` (`strlen`, `strcspn`, `strcmp`) e `<ctype.h>` (`toupper((unsigned char)...)` com reatribuição).
+- [x] **Loops `for` simples e aninhados:** percorrer sequências de monstros e evitar colisão de índices (`i` vs `j`).
+- [x] **Argumentos de linha de comando:** `int main(int argc, char *argv[])`, `argv[0]` como nome do programa, flags `--help` e `--hard` usando `strcmp(...) == 0`.
+
+---
+
+# Fase 3 — Week 3: `struct`, Busca e Ordenação
+
+> **Objetivo da Fase 3:** Eliminar a bagunça de 4 arrays paralelos usando **`typedef struct`** (criando os tipos `Heroi` e `Monstro`), e aplicar **algoritmos de busca e ordenação** (ex.: catálogo/bestiário ordenável e busca de monstros/itens).

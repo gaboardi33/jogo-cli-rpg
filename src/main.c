@@ -182,7 +182,7 @@ int ler_int_positivo(const char *mensagem)
   return valor;
 }
 
-int main(void)
+int main(int argc, char *argv[])
 {
     printf("jogo-cli - Fase 1: Motor de Combate\n");
 
@@ -204,6 +204,23 @@ int main(void)
 
     srand((unsigned int)time(NULL));
 
+    for (int i = 1; i < argc; i++)
+    {
+      if (strcmp(argv[i], "--hard") == 0)
+      {
+        for (int j = 0; j < total_monstros; j++){
+          monster_hp[j] += 30;
+          pocoes = 1;
+        }
+      }
+      else if (strcmp(argv[i], "--help") == 0){
+        printf("Uso: %s [opcoes]\n", argv[0]);
+        printf("Opcoes:\n");
+        printf("  --hard   Inicia no modo dificil (1 pocao, monstros +30 HP)\n");
+        printf("  --help   Exibe esta ajuda e sai\n");
+        return 0;
+      }
+    }
     do
     {
       printf("Ah ouvi falar de voce, mas me falha a memoria, seu nome eh....\n");
@@ -217,8 +234,6 @@ int main(void)
     for (int i = 0; i < total_monstros; i++){
       while (hero_hp > 0 && monster_hp[i] > 0 && !fugiu)
       {
-
-
         
         switch(i)
         {
