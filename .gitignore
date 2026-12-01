@@ -1,0 +1,5 @@
+jogo-cli
+*.o
+*.dat
+*.sav
+*.pdf
