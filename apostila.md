@@ -142,7 +142,7 @@ Em C, um texto como `"Slime"` é guardado assim na memória:
 
 #### 1.4 `<ctype.h>` para validar e transformar caracteres
 Incluindo `#include <ctype.h>`, ganhamos funções que operam em **1 `char` por vez** (ótimo para usar dentro de um `for` percorrendo `nome[i]` até `nome[i] != '\0'`):
-- `toupper((unsigned char)c)` → converte letra para maiúscula.
+- `toupper((unsigned char)c)` → converte letra para maiúscula **e devolve o resultado** (não altera a variável sozinha: é preciso fazer `hero_name[i] = (char)toupper((unsigned char)hero_name[i]);`).
 - `isalpha((unsigned char)c)` / `isdigit((unsigned char)c)` → testa se é letra ou dígito.
 *(O cast `(unsigned char)` evita comportamento indefinido com letras acentuadas em C).*
 

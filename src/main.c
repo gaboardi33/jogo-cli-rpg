@@ -3,6 +3,8 @@
 #include <time.h>
 #include <string.h>
 #include <stdbool.h>
+#include <stdio.h>
+#include <ctype.h>
 
 
 //
@@ -199,6 +201,7 @@ int main(void)
     int monster_hp[] = {60, 80, 120};
     int dano_monstro = 0;
     int dano_monstro_max[] = {10, 14, 18};
+    int monstro_drop_pocao[] = {1, 2, 0};
 
     srand((unsigned int)time(NULL));
 
@@ -207,6 +210,7 @@ int main(void)
       printf("Ah ouvi falar de voce, mas me falha a memoria, seu nome eh....\n");
       fgets(hero_name, sizeof(hero_name), stdin);
       hero_name[strcspn(hero_name, "\n")] ='\0';
+      hero_name[0] = toupper((unsigned char)hero_name[0]);
     }
     while (strlen(hero_name) == 0);
     
@@ -214,6 +218,8 @@ int main(void)
     for (int i = 0; i < total_monstros; i++){
       while (hero_hp > 0 && monster_hp[i] > 0 && !fugiu)
       {
+
+
         
         switch(i)
         {
@@ -293,12 +299,14 @@ int main(void)
           break;
         }
         printf("Aperte ENTER para prosseguir\n");
+        monstro_drop_pocao[i] += pocoes;
         getchar();  
       }
       if (hero_hp <= 0 || fugiu)
         {
           break;
         }
+
     }
 
 
