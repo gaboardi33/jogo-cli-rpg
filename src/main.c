@@ -3,7 +3,6 @@
 #include <time.h>
 #include <string.h>
 #include <stdbool.h>
-#include <stdio.h>
 #include <ctype.h>
 
 
@@ -299,14 +298,16 @@ int main(void)
           break;
         }
         printf("Aperte ENTER para prosseguir\n");
-        monstro_drop_pocao[i] += pocoes;
+
         getchar();  
       }
       if (hero_hp <= 0 || fugiu)
         {
           break;
         }
-
+      pocoes += monstro_drop_pocao[i];
+      printf("%s dropou %d pocoes", monstros_nome[i], monstro_drop_pocao[i]);
+      getchar();
     }
 
 
