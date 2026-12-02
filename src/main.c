@@ -97,8 +97,16 @@ int main(int argc, char *argv[])
         {
         case 1:
           dano_heroi = rolar_dado(5, 15);
-          monster_hp[i] -= dano_heroi;
+          if(rolar_dado(1,20) >= 18)
+          {
+            dano_heroi *= 2;
+            printf("\033[1;33m");
+            printf("GOLPE CRITICO!\n");
+          }
           printf("Voce causou %d de dano\n", dano_heroi);
+          printf("\033[0m");
+          monster_hp[i] -= dano_heroi;
+         
           if(monster_hp[i] < 0)
             monster_hp[i] = 0;
           break;
@@ -136,7 +144,7 @@ int main(int argc, char *argv[])
           if(monster_hp[i] > 0 && !fugiu && acao_valida)
           {
             dano_monstro = rolar_dado(5, dano_monstro_max[i]);
-            if(defendendo == true)
+            if(defendendo)
               dano_monstro /= 2;
             hero_hp -= dano_monstro;
             printf("O monstro causou %d de dano\n", dano_monstro);
@@ -175,11 +183,10 @@ int main(int argc, char *argv[])
 
 
 
-
-//
+//função que rola o dado do dano do monstro
 int rolar_dado(int min, int max)
 {
-  return min + (rand() % (max - min +1));
+  return min + (rand() % (max - min + 1));
 }
 
 //Sprite de uma Slime

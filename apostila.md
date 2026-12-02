@@ -274,3 +274,32 @@ Implemente no seu ritmo (fazendo 1 commit no Git para cada exercício concluído
 3. **[Lógica + ANSI] Golpe Crítico:** no `case 1`, role `rolar_dado(1, 20)`. Se sair `>= 18`, dobre o dano do herói e imprima `"GOLPE CRITICO!"` em amarelo (`\033[1;33m` ... `\033[0m`).
 4. **[CLI / `argc`/`argv`] Modo `--easy` e flag inválida:** adicione `--easy` (`pocoes = 5;` e `-15` de HP nos monstros) e trate argumentos desconhecidos no `else` do `for` de `argv` avisando `"Opcao desconhecida: %s\n"`.
 5. **[Estatísticas] Relatório final da run:** crie contadores (`turnos`, `dano_total`, `monstros_derrotados`) e exiba um resumo completo da aventura ao encerrar o programa (vitória, fuga ou derrota).
+
+#### 2.8 Por que `if (acao_valida)` dispensa `== true`?
+Em C, todo `if (expressao)` testa uma única regra: **"o valor é diferente de `0`?"**.
+- Como um `bool` já vale `1` (`true`) ou `0` (`false`), escrever `if (acao_valida == true)` é redundante (equivale a perguntar *"é verdade que `acao_valida` é verdade?"*).
+- Escrever `if (acao_valida)` já testa se ela é verdadeira (`!= 0`).
+- Escrever `if (!acao_valida)` inverte o teste e verifica se ela é falsa (`== 0`).
+
+---
+
+### Tabela Rápida de Cores ANSI (para usar no `jogo-cli`)
+
+O modelo funciona exatamente como um **interruptor**:
+1. Liga a cor: `printf("\033[1;33m");`
+2. Tudo que for impresso depois sai colorido.
+3. Desliga/reseta: `printf("\033[0m");`
+
+*(Dica com `#define`: você pode criar `#define COR_VERMELHO "\033[1;31m"` e `#define COR_RESET "\033[0m"` e usar `printf(COR_VERMELHO "Game Over\n" COR_RESET);` — em C, duas strings literais seguidas são coladas automaticamente!)*
+
+| Código (Normal) | Código (Brilhante/Negrito) | Cor |
+| :--- | :--- | :--- |
+| `\033[0;30m` | `\033[1;30m` | Preto / Cinza escuro |
+| `\033[0;31m` | `\033[1;31m` | Vermelho *(dano, Game Over)* |
+| `\033[0;32m` | `\033[1;32m` | Verde *(cura, Slime)* |
+| `\033[0;33m` | `\033[1;33m` | Amarelo *(crítico, ouro)* |
+| `\033[0;34m` | `\033[1;34m` | Azul *(defesa, mana)* |
+| `\033[0;35m` | `\033[1;35m` | Magenta *(Beholder, magia)* |
+| `\033[0;36m` | `\033[1;36m` | Ciano *(informação, HUD)* |
+| `\033[0;37m` | `\033[1;37m` | Branco *(Esqueleto)* |
+| `\033[0m` | — | **Reset (volta ao padrão)** |
