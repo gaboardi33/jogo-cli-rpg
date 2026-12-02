@@ -238,3 +238,39 @@ Conceitos dominados na prática dentro do `jogo-cli`:
 # Fase 3 — Week 3: `struct`, Busca e Ordenação
 
 > **Objetivo da Fase 3:** Eliminar a bagunça de 4 arrays paralelos usando **`typedef struct`** (criando os tipos `Heroi` e `Monstro`), e aplicar **algoritmos de busca e ordenação** (ex.: catálogo/bestiário ordenável e busca de monstros/itens).
+
+---
+
+### Boas Práticas de Organização de Código em C
+
+Quando o `main.c` passa de ~200 linhas, organizar a estrutura evita se perder no próprio projeto:
+
+1. **Protótipos no topo + `main` visível:**
+   Em vez de empurrar o `main` lá para a linha 200 por causa dos sprites, declare só a **assinatura** (protótipo) das funções no topo:
+   ```c
+   int rolar_dado(int min, int max);
+   void desenhar_slime(int frame);
+   ```
+   Assim o `main` pode ficar logo no início do arquivo e os corpos das funções vão para baixo.
+2. **Múltiplos arquivos (`.h` e `.c`):**
+   Mais adiante, podemos mover os sprites para `src/sprites.c` + `src/sprites.h`, deixando `src/main.c` focado só na lógica do jogo.
+3. **Regra *DRY* (*Don't Repeat Yourself*):**
+   Se o mesmo bloco (como o contra-ataque do monstro) aparece em 3 `case`s diferentes, extraia para uma função ou mova para **depois** do `switch` controlado por flags (`bool defendendo`, `bool acao_valida`).
+4. **Constantes nomeadas (`#define`):**
+   Evite "números mágicos" soltos no meio do código:
+   ```c
+   #define CURA_POCAO 25
+   #define BONUS_HP_HARD 30
+   ```
+
+---
+
+### Lista de Exercícios de Reforço (DIY — Fases 1 e 2)
+
+Implemente no seu ritmo (fazendo 1 commit no Git para cada exercício concluído!):
+
+1. **[Organização] Protótipos e limpeza:** declare os protótipos das funções no topo de `src/main.c`, suba o `main` para logo abaixo deles, remova o `#include <stdio.h>` duplicado e crie `#define CURA_POCAO 25`.
+2. **[Refatoração *DRY*] Contra-ataque único:** crie `bool defendendo = false;` e `bool acao_valida = true;` dentro do `while` de combate e deixe o contra-ataque do monstro **uma única vez depois do `switch`** (só roda se `monster_hp[i] > 0 && !fugiu && acao_valida`). Garanta também `if (hero_hp < 0) hero_hp = 0;`.
+3. **[Lógica + ANSI] Golpe Crítico:** no `case 1`, role `rolar_dado(1, 20)`. Se sair `>= 18`, dobre o dano do herói e imprima `"GOLPE CRITICO!"` em amarelo (`\033[1;33m` ... `\033[0m`).
+4. **[CLI / `argc`/`argv`] Modo `--easy` e flag inválida:** adicione `--easy` (`pocoes = 5;` e `-15` de HP nos monstros) e trate argumentos desconhecidos no `else` do `for` de `argv` avisando `"Opcao desconhecida: %s\n"`.
+5. **[Estatísticas] Relatório final da run:** crie contadores (`turnos`, `dano_total`, `monstros_derrotados`) e exiba um resumo completo da aventura ao encerrar o programa (vitória, fuga ou derrota).
