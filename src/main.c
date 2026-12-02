@@ -107,7 +107,7 @@ int main(int argc, char *argv[])
           defendendo = true;
           break;
         case 3:
-          if(monster_hp[i] > 0 && hero_hp > 0 && !fugiu && pocoes > 0)
+          if(pocoes > 0)
           {
             printf("Voce usou uma pocao\n");
             pocoes--;
@@ -133,20 +133,16 @@ int main(int argc, char *argv[])
 
 
         //aqui vai ficar a parte que se repete em todos os cases
-
           if(monster_hp[i] > 0 && !fugiu && acao_valida)
           {
+            dano_monstro = rolar_dado(5, dano_monstro_max[i]);
             if(defendendo == true)
               dano_monstro /= 2;
-            dano_monstro = rolar_dado(5, dano_monstro_max[i]);
             hero_hp -= dano_monstro;
             printf("O monstro causou %d de dano\n", dano_monstro);
             if(hero_hp < 0)
             hero_hp = 0;
           }
-
-
-        //fim
 
         printf("Aperte ENTER para prosseguir\n");
 
