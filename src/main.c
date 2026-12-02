@@ -6,6 +6,7 @@
 #include <ctype.h>
 #define CURA_POCAO 25
 #define BONUS_HP_HARD 30
+#define NERF_HP_EASY 15
 
 //mecanicas do jogo
 int rolar_dado(int min, int max);
@@ -48,10 +49,20 @@ int main(int argc, char *argv[])
           pocoes = 1;
         }
       }
-      else if (strcmp(argv[i], "--help") == 0){
+      else if (strcmp(argv[i], "--easy") == 0)
+      {
+        for (int j = 0; j < total_monstros; j++)
+        {
+          monster_hp[j] -= NERF_HP_EASY;
+          pocoes = 5;
+        }
+      }
+      else if (strcmp(argv[i], "--help") == 0)
+      {
         printf("Uso: %s [opcoes]\n", argv[0]);
         printf("Opcoes:\n");
         printf("  --hard   Inicia no modo dificil (1 pocao, monstros +30 HP)\n");
+        printf("  --easy   Inicia no modo facil (5 pocoes, monstros nerfados -15 HP)\n");
         printf("  --help   Exibe esta ajuda e sai\n");
         return 0;
       }
