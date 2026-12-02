@@ -90,32 +90,21 @@ int main(int argc, char *argv[])
         printf("3. Pocao      4. Fugir\n");
         opcao = ler_int_positivo("Opção: ");
 
+        bool defendendo = false;
+        bool acao_valida = true;
+
         switch(opcao)
         {
         case 1:
           dano_heroi = rolar_dado(5, 15);
           monster_hp[i] -= dano_heroi;
           printf("Voce causou %d de dano\n", dano_heroi);
-
           if(monster_hp[i] < 0)
             monster_hp[i] = 0;
-          
-          if(monster_hp[i] > 0 && !fugiu)
-          {
-          dano_monstro = rolar_dado(5, dano_monstro_max[i]);
-          hero_hp -= dano_monstro;
-          printf("O monstro causou %d de dano\n", dano_monstro);
-          }
           break;
         case 2:
           printf("Voce tentou se defender\n");
-
-          if(monster_hp[i] > 0 && !fugiu)
-          {
-          dano_monstro = rolar_dado(5, dano_monstro_max[i]) / 2;
-          hero_hp -= dano_monstro;
-          printf("O monstro causou %d de dano\n", dano_monstro);
-          }
+          defendendo = true;
           break;
         case 3:
           if(monster_hp[i] > 0 && hero_hp > 0 && !fugiu && pocoes > 0)
@@ -127,26 +116,38 @@ int main(int argc, char *argv[])
 
             if(hero_hp > hero_max_hp)
               hero_hp = hero_max_hp;
-            
-            dano_monstro = rolar_dado(5, dano_monstro_max[i]);
-            hero_hp -= dano_monstro;
-            printf("O monstro causou %d de dano\n", dano_monstro);
-          }
-          else
-          {
-            printf("Voce nao tem mais pocoes\n");
-            dano_monstro = rolar_dado(5, dano_monstro_max[i]);
-            hero_hp -= dano_monstro;
-            printf("O monstro causou %d de dano\n", dano_monstro);
-          }
+            }
+            else
+            {
+              printf("Voce nao tem mais pocoes\n");
+            }
           break;
         case 4:
           fugiu = true;
           break;
         default:
+          acao_valida = false;
           printf("Opcao Invalida\n");
           break;
         }
+
+
+        //aqui vai ficar a parte que se repete em todos os cases
+
+          if(monster_hp[i] > 0 && !fugiu && acao_valida)
+          {
+            if(defendendo == true)
+              dano_monstro /= 2;
+            dano_monstro = rolar_dado(5, dano_monstro_max[i]);
+            hero_hp -= dano_monstro;
+            printf("O monstro causou %d de dano\n", dano_monstro);
+            if(hero_hp < 0)
+            hero_hp = 0;
+          }
+
+
+        //fim
+
         printf("Aperte ENTER para prosseguir\n");
 
         getchar();  
